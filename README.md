@@ -29,16 +29,25 @@ An MCP server that gives Claude Code persistent SSH connections. Instead of open
 
 ## Quick Start
 
-### Using NPX
+The package is not published on npm or PyPI, and there is no prebuilt Docker image. Install it from source.
 
 ```bash
-npx mcp-multi-agent-ssh
+git clone https://github.com/EricGrill/mcp-multi-agent-ssh.git
+cd mcp-multi-agent-ssh
+```
+
+### Using Python (3.10 or newer)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install .
 ```
 
 ### Using Docker
 
 ```bash
-docker run -it --rm \
+docker build -t mcp-multi-agent-ssh .
+docker run -i --rm \
   -v ~/.mcp-multi-agent-ssh:/root/.mcp-multi-agent-ssh \
   -e MCP_SSH_MASTER_PASSWORD=your-password \
   mcp-multi-agent-ssh
@@ -50,14 +59,14 @@ docker run -it --rm \
 
 Add to your Claude Code MCP configuration:
 
-**NPX Method:**
+**Python Method:**
 
 ```json
 {
   "mcpServers": {
     "ssh": {
-      "command": "npx",
-      "args": ["mcp-multi-agent-ssh"],
+      "command": "/path/to/mcp-multi-agent-ssh/.venv/bin/mcp-multi-agent-ssh",
+      "args": [],
       "env": {
         "MCP_SSH_MASTER_PASSWORD": "your-master-password"
       }
@@ -66,7 +75,7 @@ Add to your Claude Code MCP configuration:
 }
 ```
 
-**Docker Method:**
+**Docker Method** (use the full path to your home folder, because `~` is not expanded here):
 
 ```json
 {
@@ -75,7 +84,7 @@ Add to your Claude Code MCP configuration:
       "command": "docker",
       "args": [
         "run", "-i", "--rm",
-        "-v", "~/.mcp-multi-agent-ssh:/root/.mcp-multi-agent-ssh",
+        "-v", "/path/to/home/.mcp-multi-agent-ssh:/root/.mcp-multi-agent-ssh",
         "-e", "MCP_SSH_MASTER_PASSWORD",
         "mcp-multi-agent-ssh"
       ],
